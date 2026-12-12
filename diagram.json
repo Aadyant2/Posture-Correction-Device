@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-xiao-esp32-c6", "id": "esp", "top": 19.77, "left": -15.02, "attrs": {} },
+    { "type": "wokwi-junction", "id": "j1", "top": 139.2, "left": 24, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 90.22, "left": 184.72, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu2", "top": 90.22, "left": 79.12, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -5.65,
+      "left": 76.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -51.6,
+      "left": 138.2,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "imu2:VCC", "red", [ "h0" ] ],
+    [ "esp:GND", "imu2:GND", "black", [ "h0" ] ],
+    [ "esp:D4", "imu2:SDA", "green", [ "h0" ] ],
+    [ "esp:D5", "imu2:SCL", "green", [ "h0" ] ],
+    [ "esp:3V3", "imu1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND", "imu1:GND", "black", [ "h0" ] ],
+    [ "esp:D4", "imu1:SDA", "green", [ "h0" ] ],
+    [ "esp:D5", "imu1:SCL", "green", [ "h0" ] ],
+    [ "imu1:AD0", "esp:3V3", "green", [ "v0" ] ],
+    [ "imu2:AD0", "esp:GND", "green", [ "v0" ] ],
+    [ "esp:D2", "r1:1", "green", [ "h0" ] ],
+    [ "led1:A", "r1:2", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
